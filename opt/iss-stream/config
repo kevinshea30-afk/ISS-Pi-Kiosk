@@ -1,0 +1,29 @@
+# ISS live stream player configuration
+# Display: Hosyond 3.5" 480x320 ILI9486 SPI (piscreen DRM overlay, card1 / SPI-1)
+
+DISPLAY_WIDTH=480
+DISPLAY_HEIGHT=320
+
+DRM_DEVICE=/dev/dri/card1
+DRM_CONNECTOR=SPI-1
+# mpv 0.35 on Raspberry Pi OS Bookworm only offers 32-bit DRM formats; the panel also
+# supports RGB565, but vo=drm cannot select it here.
+DRM_FORMAT=xrgb8888
+
+# Prefer 360p H.264 (good fit for a 320-pixel-tall panel and the Zero 2 W).
+# Fall back to 240p, then 480p, still H.264 if possible (hardware decode).
+# Use bv* (video-only). YouTube live often has no combined A/V "best" at 360p.
+FORMAT='bv*[height<=360][vcodec^=avc]/bv*[height<=240][vcodec^=avc]/bv*[height<=480][vcodec^=avc]/b[height<=360]/b'
+
+# auto-copy uses v4l2m2m when it works, then copies to RAM for software scale.
+# Set to "no" to force software decode.
+HWDEC=auto-copy
+
+# The Zero 2 W has no headphone jack; HDMI is unplugged. Leave audio off.
+AUDIO=no
+
+# Seconds to wait between a full pass over the stream list, and after errors.
+RETRY_SLEEP=8
+
+STREAMS_FILE=/opt/iss-stream/streams.txt
+YTDLP=/usr/local/bin/yt-dlp

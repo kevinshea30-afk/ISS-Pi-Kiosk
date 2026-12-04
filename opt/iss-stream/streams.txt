@@ -1,0 +1,13 @@
+# Official NASA ISS livestreams, tried in order.
+# Video IDs change from time to time; if playback stops finding a live
+# feed, replace the watch?v= lines with the current URLs from NASA's
+# YouTube channel. Lines starting with # are ignored.
+
+# Classic 24/7 ISS live video (interior and Earth views)
+https://www.youtube.com/watch?v=M3HKLzjvKPc
+
+# Current NASA live broadcast (often the ISS HD Earth-view camera)
+https://www.youtube.com/@NASA/live
+
+# Direct ID for the HD Earth-view camera (fallback if /live points elsewhere)
+https://www.youtube.com/watch?v=ROboUHfPUrU

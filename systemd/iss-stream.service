@@ -1,0 +1,27 @@
+[Unit]
+Description=ISS live video on the SPI TFT (boot kiosk)
+Documentation=https://github.com/kevinshea30-afk/ISS-Pi-Kiosk
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+SupplementaryGroups=video render input
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=HOME=@HOME@
+WorkingDirectory=/opt/iss-stream
+RuntimeDirectory=iss-stream
+ExecStartPre=+/opt/iss-stream/prepare-display.sh
+ExecStart=/opt/iss-stream/play.sh
+ExecStopPost=+/opt/iss-stream/restore-display.sh
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+# The script already loops on stream drops; systemd restarts if the script dies.
+
+[Install]
+WantedBy=multi-user.target

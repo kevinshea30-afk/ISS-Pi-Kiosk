@@ -1,0 +1,8 @@
+[Unit]
+Description=Update the yt-dlp binary used by the ISS stream player
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/yt-dlp -U
+Nice=15
+IOSchedulingClass=idle
