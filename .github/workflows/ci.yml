@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    name: ShellCheck and installer test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck install.sh tests/test_install.sh opt/iss-stream/*.sh
+      - name: Installer test (stubs apt/systemctl, temp directory)
+        run: tests/test_install.sh
